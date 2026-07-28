@@ -1,0 +1,607 @@
+/* ==========================================================================
+   BB SMART NETWORK - DESIGN SYSTEM & ELEGAN STYLESHEET
+   Tata letak Hero disempurnakan & dikembalikan ke posisi awal yang presisi
+   100% TANPA MERUBAH STRUKTUR HTML DASAR ANDA.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. VARIABEL DESAIN (THEME PALETTE)
+   -------------------------------------------------------------------------- */
+:root {
+    /* Warna Utama & Order Accent */
+    --primary-blue: #0284c7;        /* Cyber Blue */
+    --primary-cyan: #06b6d4;        /* Electric Cyan Glow */
+    --order-green: #16a34a;         /* WA Order Green */
+    --order-green-hover: #15803d;   /* WA Order Green Gelap */
+    --accent-red: #e11d48;          /* Accent Red Glow */
+    --dark-navy: #0f172a;           /* Midnight Slate Header/Footer */
+    --bg-light: #f8fafc;            /* Clean Slate Light */
+    --bg-white: #ffffff;
+    
+    /* Warna Teks */
+    --text-primary: #0f172a;
+    --text-muted: #64748b;
+    --text-light: #f1f5f9;
+    
+    /* Gradient Khas */
+    --gradient-brand: linear-gradient(135deg, #0284c7 0%, #06b6d4 100%);
+    --gradient-order-btn: linear-gradient(135deg, #16a34a 0%, #0d9488 100%);
+    --gradient-order-hover: linear-gradient(135deg, #15803d 0%, #0f766e 100%);
+    --gradient-hero: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0369a1 100%);
+    --gradient-card-order: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+    
+    /* Bayangan & Efek Glow Order */
+    --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+    --shadow-card: 0 12px 32px rgba(15, 23, 42, 0.08);
+    --shadow-order-glow: 0 8px 25px rgba(22, 163, 74, 0.35);
+    --shadow-hover: 0 22px 45px rgba(2, 132, 199, 0.22);
+    
+    /* Border Radius & Transisi */
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 24px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --------------------------------------------------------------------------
+   2. RESET & DASAR
+   -------------------------------------------------------------------------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text-primary);
+    background-color: var(--bg-light);
+    line-height: 1.65;
+    overflow-x: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   3. HEADER & NAVIGASI STICKY
+   -------------------------------------------------------------------------- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 18px 10%;
+    background-color: rgba(15, 23, 42, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+nav h1 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+nav h1::before {
+    content: "BB";
+    font-size: 13px;
+    font-weight: 800;
+    background: var(--gradient-brand);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 8px;
+    letter-spacing: 1px;
+    box-shadow: 0 0 16px rgba(6, 182, 212, 0.6);
+}
+
+nav ul {
+    display: flex;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a {
+    position: relative;
+    color: #94a3b8;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 6px 0;
+    transition: var(--transition);
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: var(--gradient-brand);
+    border-radius: 3px;
+    transition: var(--transition);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   4. HERO BANNER SECTION (TATA LETAK AWAL PRESISI & DIPERCANTIK)
+   -------------------------------------------------------------------------- */
+.hero {
+    position: relative;
+    min-height: 540px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    padding: 80px 10%;
+    background: var(--gradient-hero);
+    color: white;
+    overflow: hidden;
+}
+
+/* Pola Grid Network & Glowing Orbs */
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 15% 20%, rgba(6, 182, 212, 0.25) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(225, 29, 72, 0.15) 0%, transparent 40%),
+        radial-gradient(rgba(56, 189, 248, 0.12) 1.5px, transparent 1.5px);
+    background-size: 100% 100%, 100% 100%, 36px 36px;
+    background-position: center;
+    pointer-events: none;
+}
+
+.hero-teks {
+    flex: 1;
+    position: relative;
+    z-index: 2;
+}
+
+.label {
+    display: inline-block;
+    padding: 6px 16px;
+    margin-bottom: 20px;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    font-weight: 700;
+    font-size: 13px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(10px);
+}
+
+.hero h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 50%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-teks p {
+    margin-bottom: 32px;
+    font-size: 17px;
+    color: #94a3b8;
+    line-height: 1.75;
+    max-width: 540px;
+}
+
+.tombol {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+    color: white;
+    background: var(--gradient-brand);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 25px rgba(6, 182, 212, 0.4);
+    transition: var(--transition);
+    overflow: hidden;
+}
+
+.tombol:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 35px rgba(6, 182, 212, 0.6);
+}
+
+.hero-gambar {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-gambar img {
+    width: 100%;
+    max-width: 480px;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(2, 132, 199, 0.35);
+    border: 2px solid rgba(56, 189, 248, 0.3);
+    transition: var(--transition);
+    animation: floatAnim 4s ease-in-out infinite;
+}
+
+@keyframes floatAnim {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+/* --------------------------------------------------------------------------
+   5. SEKSI LAYANAN UTAMA & TARIF HARGA
+   -------------------------------------------------------------------------- */
+.layanan {
+    padding: 90px 10%;
+    text-align: center;
+    background-color: var(--bg-light);
+    position: relative;
+}
+
+.layanan h2,
+.Daftar h2 {
+    position: relative;
+    display: inline-block;
+    margin-top: 0;
+    margin-bottom: 14px;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--dark-navy);
+    letter-spacing: -0.5px;
+}
+
+.layanan h2::after,
+.Daftar h2::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 5px;
+    background: var(--gradient-brand);
+    margin: 12px auto 0 auto;
+    border-radius: 4px;
+}
+
+.deskripsi-bagian {
+    margin-bottom: 48px;
+    color: var(--text-muted);
+    font-size: 16px;
+}
+
+.daftar-layanan {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.kartu {
+    position: relative;
+    background-color: var(--bg-white);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: var(--radius-lg);
+    padding: 36px 28px;
+    box-shadow: var(--shadow-card);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: var(--transition);
+    overflow: hidden;
+}
+
+.kartu::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--gradient-brand);
+    opacity: 0.85;
+    transition: var(--transition);
+}
+
+.kartu:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(6, 182, 212, 0.5);
+}
+
+.kartu h3 {
+    margin-top: 0;
+    margin-bottom: 14px;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--dark-navy);
+}
+
+.kartu p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.kartu strong {
+    color: var(--order-green);
+    font-weight: 800;
+    display: inline-block;
+    margin-top: 8px;
+}
+
+.tombol-kartu {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    color: var(--primary-blue);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: var(--transition);
+    width: fit-content;
+    padding: 6px 14px;
+    background: rgba(2, 132, 199, 0.06);
+    border-radius: var(--radius-sm);
+}
+
+.tombol-kartu:hover {
+    color: white;
+    background: var(--primary-blue);
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   6. SEKSI PEMESANAN, PAKET HARGA & DETAIL LAYANAN
+   -------------------------------------------------------------------------- */
+.Daftar {
+    padding: 90px 10%;
+    text-align: center;
+    background-color: #ffffff;
+    border-top: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+.kartu-detail {
+    background: var(--gradient-card-order);
+    border: 1.5px solid #bbf7d0;
+    border-top: 5px solid var(--order-green);
+    position: relative;
+}
+
+.kartu-detail:hover {
+    border-color: var(--order-green);
+    box-shadow: 0 16px 36px rgba(22, 163, 74, 0.16);
+}
+
+.nomor-layanan {
+    font-size: 12px;
+    font-weight: 800;
+    color: white;
+    background: linear-gradient(135deg, #16a34a 0%, #0d9488 100%);
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 50px;
+    margin-bottom: 16px;
+    width: fit-content;
+    box-shadow: 0 4px 10px rgba(22, 163, 74, 0.3);
+    letter-spacing: 0.5px;
+}
+
+.tombol-pesan {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 14px 22px;
+    background: var(--gradient-order-btn);
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-order-glow);
+    transition: var(--transition);
+}
+
+.tombol-pesan:hover {
+    background: var(--gradient-order-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(22, 163, 74, 0.45);
+    color: white;
+}
+
+/* --------------------------------------------------------------------------
+   7. BAGIAN KONTAK & ORDER DIRECT
+   -------------------------------------------------------------------------- */
+.kontak {
+    padding: 90px 10%;
+    text-align: center;
+    background-color: var(--bg-light);
+}
+
+.kontak h2 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--dark-navy);
+}
+
+.informasi-kontak {
+    max-width: 580px;
+    margin: 32px auto 0;
+    padding: 40px;
+    background-color: var(--bg-white);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    text-align: left;
+    transition: var(--transition);
+}
+
+.informasi-kontak:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.informasi-kontak p {
+    font-size: 16px;
+    margin-bottom: 18px;
+    color: var(--text-primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed #e2e8f0;
+    padding-bottom: 12px;
+}
+
+.informasi-kontak strong {
+    color: var(--dark-navy);
+    font-weight: 700;
+}
+
+.tombol-wa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 24px;
+    padding: 16px;
+    background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+    color: white;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    box-shadow: 0 6px 20px rgba(34, 197, 94, 0.35);
+    transition: var(--transition);
+}
+
+.tombol-wa:hover {
+    background: linear-gradient(135deg, #15803d 0%, #16a34a 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(34, 197, 94, 0.5);
+}
+
+/* --------------------------------------------------------------------------
+   8. FOOTER SITE
+   -------------------------------------------------------------------------- */
+footer {
+    padding: 40px 10%;
+    color: #94a3b8;
+    text-align: center;
+    background-color: var(--dark-navy);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+footer p {
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+footer p:first-child {
+    color: white;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   9. RESPONSIVE MOBILE & TABLET
+   -------------------------------------------------------------------------- */
+@media (max-width: 992px) {
+    .hero {
+        flex-direction: column;
+        padding-top: 60px;
+        padding-bottom: 60px;
+        text-align: center;
+    }
+
+    .hero-teks p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-gambar img {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 16px 5%;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    nav ul {
+        gap: 16px;
+    }
+
+    .hero h2 {
+        font-size: 32px;
+    }
+
+    .layanan h2,
+    .Daftar h2,
+    .kontak h2 {
+        font-size: 28px;
+    }
+
+    .daftar-layanan {
+        grid-template-columns: 1fr;
+    }
+
+    .informasi-kontak {
+        padding: 24px;
+    }
+
+    .informasi-kontak p {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+}
